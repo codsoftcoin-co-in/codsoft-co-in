@@ -3,54 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document Verified</title>
+  <title>Document Verification</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #f5f5fb, #eaeaff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f5f5fb;
       text-align: center;
-      padding: 100px;
     }
     .container {
       background: #fff;
-      padding: 40px;
-      border-radius: 20px;
-      box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
-      display: inline-block;
-      max-width: 400px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      max-width: 350px;
+      width: 90%;
     }
-    .check {
-      font-size: 60px;
-      color: green;
-      margin: 20px 0;
-    }
-    a {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 25px;
+    h1 { color: green; }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
       background: green;
-      color: #fff;
+      color: white;
+      border: none;
       border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
+      cursor: pointer;
     }
-    a:hover { background: darkgreen; }
-    footer {
-      margin-top: 50px;
-      font-size: 14px;
-      color: #555;
-    }
+    button:hover { background: darkgreen; }
   </style>
 </head>
 <body>
   <div class="container">
-    <h2>Your Document is Verified!</h2>
-    <div class="check">✔</div>
-    <a href="search.html">CLICK HERE TO VERIFY</a>
+    <h1>✔ Document Verified!</h1>
+    <form action="verify.html" method="get">
+      <button type="submit">CLICK HERE TO VERIFY</button>
+    </form>
   </div>
-
-  <footer>
-    <p>© 2025 CodSoft | All Rights Reserved</p>
-  </footer>
 </body>
 </html>
