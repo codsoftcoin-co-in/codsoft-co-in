@@ -7,37 +7,75 @@
   <style>
     body {
       font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
       background: #f5f5fb;
-      text-align: center;
-      padding: 50px;
     }
     .result-box {
       background: #fff;
       padding: 30px;
       border-radius: 15px;
       box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-      display: inline-block;
-      text-align: left;
+      max-width: 400px;
+      width: 90%;
     }
-    .result-box h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+    h2 { text-align: center; }
     .detail {
-      margin: 10px 0;
-      font-size: 18px;
+      margin: 8px 0;
+      font-size: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="result-box">
-    <h2>Certificate Result</h2>
-    <div class="detail"><b>Student Name:</b> Satya Prakash Sahoo</div>
-    <div class="detail"><b>Domain:</b> Web Development Internship</div>
-    <div class="detail"><b>Duration:</b> 4 weeks</div>
-    <div class="detail"><b>Certificate No:</b> CS25RY90197</div>
-    <div class="detail"><b>Starting Date:</b> 10/Jul/2025</div>
-    <div class="detail"><b>Award Date:</b> 13/Aug/2025</div>
+  <div class="result-box" id="resultBox">
+    <h2>✅ Certificate Result</h2>
+    <div class="detail"><b>Student Name:</b> <span id="studentName"></span></div>
+    <div class="detail"><b>Domain:</b> <span id="domain"></span></div>
+    <div class="detail"><b>Duration:</b> <span id="duration"></span></div>
+    <div class="detail"><b>Certificate No:</b> <span id="certNo"></span></div>
+    <div class="detail"><b>Starting Date:</b> <span id="startDate"></span></div>
+    <div class="detail"><b>Award Date:</b> <span id="awardDate"></span></div>
   </div>
+
+  <script>
+    // Get certificate number from URL
+    const params = new URLSearchParams(window.location.search);
+    const certNo = params.get("certno");
+
+    // Student records
+    const certificates = {
+      "CS25RY90197": {
+        name: "Satya Prakash Sahoo",
+        domain: "Web Development Internship",
+        duration: "4 weeks",
+        start: "10/Jul/2025",
+        award: "13/Aug/2025"
+      },
+      "CS25RY86542": {
+        name: "Biswajit Swain",
+        domain: "Python Programming",
+        duration: "4 weeks",
+        start: "5/Jul/2025",
+        award: "8/Aug/2025"
+      }
+    };
+
+    // If certificate exists, fill details
+    if (certificates[certNo]) {
+      document.getElementById("studentName").innerText = certificates[certNo].name;
+      document.getElementById("domain").innerText = certificates[certNo].domain;
+      document.getElementById("duration").innerText = certificates[certNo].duration;
+      document.getElementById("certNo").innerText = certNo;
+      document.getElementById("startDate").innerText = certificates[certNo].start;
+      document.getElementById("awardDate").innerText = certificates[certNo].award;
+    } else {
+      // If certificate not found
+      document.getElementById("resultBox").innerHTML = "<h2>❌ Certificate Not Found</h2>";
+    }
+  </script>
 </body>
 </html>
+
