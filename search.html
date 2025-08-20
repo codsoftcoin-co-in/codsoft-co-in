@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Verification</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5fb;
+      text-align: center;
+      padding: 100px;
+    }
+    .box {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    input {
+      padding: 12px;
+      width: 250px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 25px;
+      background: black;
+      color: #fff;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background: #444; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>CERTIFICATE VERIFICATION SYSTEM</h2>
+    <input type="text" id="code" placeholder="Enter Certificate Code">
+    <br>
+    <button onclick="verifyCode()">Search</button>
+  </div>
+
+  <script>
+    function verifyCode() {
+      let code = document.getElementById("code").value;
+      if (code.trim() !== "") {
+        window.location.href = "result.html?code=" + code;
+      } else {
+        alert("Please enter a certificate code.");
+      }
+    }
+  </script>
+</body>
+</html>
