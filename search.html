@@ -3,34 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Certificate Verification</title>
+  <title>Enter Certificate</title>
   <style>
     body {
       font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
       background: #f5f5fb;
-      text-align: center;
-      padding: 100px;
     }
     .box {
       background: #fff;
-      padding: 40px;
+      padding: 30px;
       border-radius: 15px;
       box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
-      display: inline-block;
+      max-width: 350px;
+      width: 90%;
+      text-align: center;
     }
     input {
+      width: 90%;
       padding: 12px;
-      width: 250px;
+      margin-bottom: 15px;
       border-radius: 8px;
       border: 1px solid #ccc;
-      margin-bottom: 20px;
     }
     button {
-      padding: 12px 25px;
+      padding: 12px 20px;
       background: black;
-      color: #fff;
-      border-radius: 8px;
+      color: white;
       border: none;
+      border-radius: 8px;
       cursor: pointer;
     }
     button:hover { background: #444; }
@@ -38,21 +43,13 @@
 </head>
 <body>
   <div class="box">
-    <h2>CERTIFICATE VERIFICATION SYSTEM</h2>
-    <input type="text" id="code" placeholder="Enter Certificate Code">
-    <br>
-    <button onclick="verifyCode()">Search</button>
+    <h2>CERTIFICATE VERIFICATION</h2>
+    <form action="result.html" method="get">
+      <input type="text" name="certno" placeholder="Enter Certificate Number" required>
+      <br>
+      <button type="submit">Verify</button>
+    </form>
   </div>
-
-  <script>
-    function verifyCode() {
-      let code = document.getElementById("code").value;
-      if (code.trim() !== "") {
-        window.location.href = "result.html?code=" + code;
-      } else {
-        alert("Please enter a certificate code.");
-      }
-    }
-  </script>
 </body>
 </html>
+
